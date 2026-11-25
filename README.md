@@ -13,3 +13,14 @@
     <img src="./assets/project-git-cheat-sheet-light.svg" alt="git-cheat-sheet – Git, from first clone to rebase." width="49%" />
   </picture></a>
 </p>
+
+<p align="center">
+  <a href="https://github.com/DevCorvyn/ClaudeCodeSkillSummary"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/project-ClaudeCodeSkillSummary-dark.svg" />
+    <img src="./assets/project-ClaudeCodeSkillSummary-light.svg" alt="ClaudeCodeSkillSummary – The best Claude Code skills, in one place." width="49%" />
+  </picture></a>
+  <a href="https://github.com/DevCorvyn/DevCorvyn"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/project-DevCorvyn-dark.svg" />
+    <img src="./assets/project-DevCorvyn-light.svg" alt="DevCorvyn – This profile, generated, not drawn." width="49%" />
+  </picture></a>
+</p>
