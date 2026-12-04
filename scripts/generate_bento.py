@@ -34,9 +34,11 @@ PROFILE = {
     "status": "currently tinkering",
     # (label, accent colour)
     "languages": [("C", "#5c9eff"), ("C++", "#f34b7d"), ("Python", "#ffd43b"), ("Swift", "#f05138"),
-                  ("Bash", "#4ade80"), ("Matlab", "#3b9be0"), ("Simulink", "#22d3ee")],
+                  ("Bash", "#4ade80"), ("MATLAB", "#3b9be0")],
     "tools": [("Linux", "#fbbf24"), ("macOS", "#e5e7eb"), ("Windows", "#38bdf8"), ("Docker", "#2496ed"),
-              ("GitHub", "#9ca3af"), ("GitLab", "#fc6d26"), ("OpenAI", "#10a37f"), ("Claude Code", "#d97757")],
+              ("GitHub", "#9ca3af"), ("GitLab", "#fc6d26"), ("Codex", "#10a37f"), ("Claude Code", "#d97757"),
+              ("Visual Studio Code", "#5c9eff"), ("Visual Studio", "#d105e3"), ("Notion", "#e9ecf2"),
+              ("XCode", "#1489d6"), ("Simulink", "#22d3ee")],
     # Project cards: repo name, tagline, topics line, glow colour.
     # After adding/removing a project, add/remove its card in README.md too.
     "projects": [
@@ -153,6 +155,18 @@ def tile(t, x, y, w, h, glow, delay, body):
   </g>"""
 
 
+def chips_bottom(items, x0, y0, max_w, mono=False):
+    """y of the lower edge of the last chip row, using the same wrapping as chips()."""
+    x, y = x0, y0
+    char_w = 8.2 if mono else 7.6
+    for label, _ in items:
+        w = len(label) * char_w + 38
+        if x + w > x0 + max_w:
+            x, y = x0, y + 42
+        x += w + 8
+    return y + 32
+
+
 def chips(t, items, x0, y0, max_w, mono=False):
     out, x, y = [], x0, y0
     char_w = 8.2 if mono else 7.6
@@ -220,15 +234,18 @@ def build_bento(p, s, t):
                          f'<text x="{cx}" y="{cy + 20}" class="label">{label}</text>')
 
     lw = 330
+    tx, tw = lw + GAP, 330
+    # Grow the card when the chips need more rows than the default height allows.
+    h = max(H, chips_bottom(p["languages"], 24, row2 + 60, lw - 40, mono=True) + 24,
+            chips_bottom(p["tools"], tx + 24, row2 + 60, tw - 40) + 24)
+
     langs = (f'<text x="24" y="{row2 + 38}" class="eyebrow">LANGUAGES</text>'
              + chips(t, p["languages"], 24, row2 + 60, lw - 40, mono=True))
-
-    tx, tw = lw + GAP, 330
     tools = (f'<text x="{tx + 24}" y="{row2 + 38}" class="eyebrow">PLATFORMS &amp; TOOLS</text>'
              + chips(t, p["tools"], tx + 24, row2 + 60, tw - 40))
 
     ex = tx + tw + GAP
-    ew, hh = W - ex, H - row2
+    ew, hh = W - ex, h - row2
     wave_y, period = row2 + 72, 36
     wave = f"M{ex - period * 2},{wave_y + 18}"
     for i in range(12):
@@ -259,7 +276,7 @@ def build_bento(p, s, t):
         tile(t, tx, row2, tw, hh, t["brand"][2], 0.36, tools),
         tile(t, ex, row2, ew, hh, t["ok"], 0.48, signal),
     ])
-    return svg(t, W, H, f"{p['name']} – {p['role']}", body, css)
+    return svg(t, W, h, f"{p['name']} – {p['role']}", body, css)
 
 
 # ── Project card ─────────────────────────────────────────────────────────────

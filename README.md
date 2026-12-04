@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-dark.svg" />
-  <img src="./assets/bento-light.svg" alt="DevCorvyn – Embedded Dev & AI Tinkerer. Languages: C, C++, Python, Swift, Bash, Matlab, Simulink. Platforms & tools: Linux, macOS, Windows, Docker, GitHub, GitLab, OpenAI, Claude Code." width="100%" />
+  <img src="./assets/bento-light.svg" alt="DevCorvyn – Embedded Dev & AI Tinkerer. Languages: C, C++, Python, Swift, Bash, MATLAB. Platforms & tools: Linux, macOS, Windows, Docker, GitHub, GitLab, Codex, Claude Code, Visual Studio Code, Visual Studio, Notion, XCode, Simulink." width="100%" />
 </picture>
 
 <p align="center">
