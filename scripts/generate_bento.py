@@ -39,17 +39,17 @@ PROFILE = {
               ("GitHub", "#9ca3af"), ("GitLab", "#fc6d26"), ("Codex", "#10a37f"), ("Claude Code", "#d97757"),
               ("Visual Studio Code", "#5c9eff"), ("Visual Studio", "#d105e3"), ("Notion", "#e9ecf2"),
               ("XCode", "#1489d6"), ("Simulink", "#22d3ee")],
-    # Project cards: repo name, tagline, topics line, glow colour.
+    # Project cards: repo name, tagline, topics line, glow ("cyan"/"steel" from the theme, or a hex colour).
     # After adding/removing a project, add/remove its card in README.md too.
     "projects": [
         ("claude-cheat-sheet", "Claude Code on one page.",
-         "cli · slash commands · shortcuts · mcp · hooks", "#d97757"),
+         "cli · slash commands · shortcuts · mcp · hooks", "cyan"),
         ("git-cheat-sheet", "Git, from first clone to rebase.",
-         "branches · merge & rebase · undo · stash · tags", "#f472b6"),
+         "branches · merge & rebase · undo · stash · tags", "steel"),
         ("ClaudeCodeSkillSummary", "The best Claude Code skills, in one place.",
-         "skills · plugins · one-line install · updates", "#a78bfa"),
+         "skills · plugins · one-line install · updates", "steel"),
         ("DevCorvyn", "This profile – generated, not drawn.",
-         "python · svg · github actions · nightly stats", "#38bdf8"),
+         "python · svg · github actions · nightly stats", "cyan"),
     ],
 }
 # ─────────────────────────────────────────────────────────────────────────────
@@ -58,13 +58,16 @@ ASSETS = Path(__file__).resolve().parent.parent / "assets"
 W, H, GAP = 840, 432, 12
 PW, PH = (W - GAP) // 2, 172  # project card size: two cards span the bento width
 
+# Palette taken from the profile picture: near-black navy, neon cyan, ice white, steel grey.
 THEMES = {
-    "dark": dict(tile="#0f1117", line="#ffffff", line_op=0.08, text="#e6e8ee", muted="#8a8f9c",
-                 bio="#a3a8b4", chip="#ffffff", chip_op=0.05, glow_op=0.22, ok="#4ade80",
-                 brand=("#38bdf8", "#a78bfa", "#f472b6")),
-    "light": dict(tile="#f6f8fa", line="#1f2328", line_op=0.10, text="#1f2328", muted="#656d76",
-                  bio="#424a53", chip="#ffffff", chip_op=1.0, glow_op=0.16, ok="#16a34a",
-                  brand=("#0284c7", "#7c3aed", "#db2777")),
+    "dark": dict(tile="#080b11", line="#67e8f9", line_op=0.10, text="#e8f1f8", muted="#7b8794",
+                 bio="#a9b4c0", chip="#ffffff", chip_op=0.04, glow_op=0.20, ok="#22d3ee",
+                 cyan="#22d3ee", steel="#94a3b8",
+                 brand=("#22d3ee", "#e0f2fe", "#94a3b8")),
+    "light": dict(tile="#f4f7fa", line="#0b1220", line_op=0.10, text="#0b1220", muted="#5b6573",
+                  bio="#3b4552", chip="#ffffff", chip_op=1.0, glow_op=0.14, ok="#0891b2",
+                  cyan="#0891b2", steel="#64748b",
+                  brand=("#0891b2", "#334155", "#64748b")),
 }
 
 LANG_COLORS = {"C": "#5c9eff", "C++": "#f34b7d", "Python": "#ffd43b", "Shell": "#4ade80",
@@ -270,10 +273,10 @@ def build_bento(p, s, t):
     @keyframes scroll {{ from {{ transform: translateX(0); }} to {{ transform: translateX({period}px); }} }}"""
 
     body = "".join([
-        tile(t, 0, 0, col1, 220, t["brand"][1], 0.0, hero),
-        tile(t, sx, 0, sw, 220, t["brand"][0], 0.12, "".join(stat_body)),
-        tile(t, 0, row2, lw, hh, "#5c9eff", 0.24, langs),
-        tile(t, tx, row2, tw, hh, t["brand"][2], 0.36, tools),
+        tile(t, 0, 0, col1, 220, t["cyan"], 0.0, hero),
+        tile(t, sx, 0, sw, 220, t["steel"], 0.12, "".join(stat_body)),
+        tile(t, 0, row2, lw, hh, t["steel"], 0.24, langs),
+        tile(t, tx, row2, tw, hh, t["cyan"], 0.36, tools),
         tile(t, ex, row2, ew, hh, t["ok"], 0.48, signal),
     ])
     return svg(t, W, h, f"{p['name']} – {p['role']}", body, css)
@@ -305,7 +308,7 @@ def build_project(name, tagline, topics, glow, info, t, delay):
     .tag {{ font-size: 14.5px; fill: {t['bio']}; }}
     .topics {{ font-size: 11.5px; fill: {t['muted']}; }}
     .arrow {{ font-size: 18px; fill: url(#brand); font-weight: 700; }}"""
-    return svg(t, PW, PH, f"{name} – {tagline}", tile(t, 0, 0, PW, PH, glow, delay, body), css)
+    return svg(t, PW, PH, f"{name} – {tagline}", tile(t, 0, 0, PW, PH, t.get(glow, glow), delay, body), css)
 
 
 # ── Main ─────────────────────────────────────────────────────────────────────
