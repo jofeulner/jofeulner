@@ -1,26 +1,9 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-dark.svg" />
-  <img src="./assets/bento-light.svg" alt="DevCorvyn – Embedded Dev & AI Tinkerer. Languages: C, C++, Python, Swift, Bash, MATLAB. Platforms & tools: Linux, macOS, Windows, Docker, GitHub, GitLab, Codex, Claude Code, Visual Studio Code, Visual Studio, Notion, XCode, Simulink." width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/session-dark.svg">
+  <img src="./assets/session-light.svg" alt="Johannes Feulner, Embedded software engineer and AI tinkerer in Regensburg, Germany. Embedded development by day, AI workflows by night. I like making hardware and tools talk to each other. Languages: C, C++, Python, Swift, TypeScript, SQL, Bash, MATLAB. Tools: Linux, macOS, Windows, Docker, Node.js, GitHub, GitLab, Claude Code, Codex, Gemini, Antigravity, Cursor, n8n, VS Code, Visual Studio, Xcode, Simulink, Notion, Obsidian." width="100%">
 </picture>
 
-<p align="center">
-  <a href="https://github.com/DevCorvyn/claude-cheat-sheet"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/project-claude-cheat-sheet-dark.svg" />
-    <img src="./assets/project-claude-cheat-sheet-light.svg" alt="claude-cheat-sheet – Claude Code on one page." width="49%" />
-  </picture></a>
-  <a href="https://github.com/DevCorvyn/git-cheat-sheet"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/project-git-cheat-sheet-dark.svg" />
-    <img src="./assets/project-git-cheat-sheet-light.svg" alt="git-cheat-sheet – Git, from first clone to rebase." width="49%" />
-  </picture></a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/DevCorvyn/ClaudeCodeSkillSummary"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/project-ClaudeCodeSkillSummary-dark.svg" />
-    <img src="./assets/project-ClaudeCodeSkillSummary-light.svg" alt="ClaudeCodeSkillSummary – The best Claude Code skills, in one place." width="49%" />
-  </picture></a>
-  <a href="https://github.com/DevCorvyn/DevCorvyn"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/project-DevCorvyn-dark.svg" />
-    <img src="./assets/project-DevCorvyn-light.svg" alt="DevCorvyn – This profile, generated, not drawn." width="49%" />
-  </picture></a>
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/languages-dark.svg">
+  <img src="./assets/languages-light.svg" alt="Share of each programming language in my own repositories, updated every night" width="100%">
+</picture>

@@ -1,4 +1,4 @@
-name: Update bento card
+name: Update profile images
 
 on:
   schedule:
@@ -6,21 +6,21 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["scripts/**", ".github/workflows/bento.yml"]
+    paths: ["scripts/**", ".github/workflows/profile.yml"]
 
 permissions:
   contents: write
 
 jobs:
-  bento:
+  profile:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Generate bento.svg
-        run: python3 scripts/generate_bento.py
+      - name: Generate images
+        run: python3 scripts/generate_profile.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Commit if changed
@@ -28,5 +28,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A assets
-          git diff --cached --quiet || git commit -m "chore: update profile cards"
+          git diff --cached --quiet || git commit -m "chore: update profile images"
           git push
